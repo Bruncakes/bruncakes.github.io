@@ -26,6 +26,7 @@ const CONFIG = {
 // ------------------------------------------------------------
 
 const CATEGORIAS = [
+  { id: "navidad", nombre: "Navidad", bajada: "Ediciones especiales para las fiestas 🎄" },
   { id: "cajas", nombre: "Cajas", bajada: "Para regalar o para vos" },
   { id: "alfajores", nombre: "Alfajores", bajada: "Siete variedades, hechas a mano" },
   { id: "tortas", nombre: "Tortas y tartas", bajada: "24 cm · 15 a 20 porciones" },
@@ -33,6 +34,20 @@ const CATEGORIAS = [
 ];
 
 const PRODUCTOS = [
+  // ---------- NAVIDAD ----------
+  { id: "nav-petit-fours", cat: "navidad", nombre: "Caja de Petit Fours", etiqueta: "Opción 1 · 20 piezas", img: "img/nav-petit-fours.jpg",
+    desc: "4 key lime pie, 4 marquise, 4 rogel, 4 sablée de almendras y 4 chocotortas.",
+    opciones: [{ nombre: "Caja x20", precio: 42000 }],
+    disponible: true, anticipacion: 48 },
+  { id: "nav-corona", cat: "navidad", nombre: "Corona navideña", etiqueta: "Opción 2 · Brownie", img: "img/nav-corona.jpg",
+    desc: "Brownie en forma de corona con dulce de leche, crema chantilly, frutillas y bombones de avellanas.",
+    opciones: [{ nombre: "Corona", precio: 34500 }],
+    disponible: true, anticipacion: 48 },
+  { id: "nav-galletitas", cat: "navidad", nombre: "Caja de Galletitas navideñas", etiqueta: "Opción 3 · 16 piezas", img: "img/nav-galletitas.jpg",
+    desc: "4 conitos de dulce de leche, 4 galletas red velvet, 4 alfajores de almendras y 4 galletas de chocolate.",
+    opciones: [{ nombre: "Caja x16", precio: 28000 }],
+    disponible: true, anticipacion: 48 },
+
   // ---------- ALFAJORES 7 CM ----------
   { id: "alf-chocolate", cat: "alfajores", nombre: "Chocolate", etiqueta: "Alfajor · 7 cm", img: "img/alf-chocolate.jpg",
     desc: "Masa de chocolate, relleno de dulce de leche, bañado en chocolate semiamargo.",

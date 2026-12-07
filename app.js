@@ -249,7 +249,7 @@ function renderCarrito() {
   $("#hc-total").textContent = pesos(total());
   const h = anticipacionHoras();
   $("#aviso-anticipacion").textContent = h >= 48
-    ? "🎂 Tu pedido tiene tortas o tartas: necesitamos 48 h de anticipación."
+    ? "🎂 Tu pedido tiene tortas, tartas o productos de Navidad: necesitamos 48 h de anticipación."
     : "⏰ Pedí con 24 h de anticipación así lo preparamos con tiempo.";
   const f = $("#form").fecha;
   f.min = fechaMinima();
