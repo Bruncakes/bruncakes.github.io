@@ -260,6 +260,24 @@ $("#lineas").addEventListener("click", (e) => {
   if (b) { sumar(b.dataset.linea, Number(b.dataset.n)); renderCarrito(); }
 });
 
+// ============ Registro del pedido en la planilla (para el seguimiento) ============
+function registrarPedido(codigo, f) {
+  if (!CONFIG.pedidosUrl) return;
+  const datos = {
+    id: codigo, creado: new Date().toISOString(),
+    nombre: f.get("nombre"), telefono: f.get("telefono"),
+    fecha: f.get("fecha"), hora: f.get("hora"),
+    entrega: f.get("entrega"), direccion: f.get("entrega") === "Envío" ? f.get("direccion") : "",
+    pago: f.get("pago"), notas: f.get("notas") || "",
+    items: lineas().map((l) => ({ id: l.p.id, opcion: l.o.key, presentacion: l.o.nombre, nombre: l.p.nombre, cant: l.cant, precio: l.o.precio })),
+    total: total(),
+  };
+  try {
+    fetch(CONFIG.pedidosUrl, { method: "POST", mode: "no-cors", keepalive: true,
+      headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(datos) }).catch(() => {});
+  } catch {}
+}
+
 // ============ Formulario → WhatsApp ============
 const entregas = [CONFIG.retiro && "Retiro", CONFIG.envio && "Envío"].filter(Boolean);
 $("#entrega").innerHTML = entregas.map((e, i) => `<label><input type="radio" name="entrega" value="${e}" ${i ? "" : "checked"}><span>${e === "Envío" ? "🚗 Envío" : "🏠 Retiro"}</span></label>`).join("");
@@ -277,8 +295,10 @@ $("#form").addEventListener("submit", (e) => {
   try { localStorage.setItem("brun-nombre", f.get("nombre")); localStorage.setItem("brun-tel", f.get("telefono")); } catch {}
   const [y, m, d] = f.get("fecha").split("-");
   const dia = new Date(+y, m - 1, +d).toLocaleDateString("es-AR", { weekday: "long" });
+  const codigo = "W" + Date.now().toString(36).slice(-5).toUpperCase();
+  registrarPedido(codigo, f);
   const msg = [
-    `¡Hola Agus! 🤍 Soy ${f.get("nombre")} y quiero hacer este pedido:`,
+    `¡Hola Agus! 🤍 Soy ${f.get("nombre")} y quiero hacer este pedido (#${codigo}):`,
     "",
     ...lineas().map((l) => `• ${l.cant} × ${l.p.nombre} (${l.o.nombre}) — ${pesos(l.o.precio * l.cant)}`),
     "",

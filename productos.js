@@ -13,6 +13,8 @@ const CONFIG = {
   envio: true,
   retiro: true,
   pagos: ["Transferencia", "Efectivo", "Mercado Pago"],
+  // Dirección de la planilla de pedidos (Google Apps Script). Si está vacía, no se registra nada.
+  pedidosUrl: "",
 };
 
 // ------------------------------------------------------------
