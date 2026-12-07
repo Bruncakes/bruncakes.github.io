@@ -269,12 +269,12 @@ $("#entrega").addEventListener("change", (e) => {
   $("#direccion-box").hidden = !envio;
   $("#form").direccion.required = envio;
 });
-try { $("#form").nombre.value = localStorage.getItem("brun-nombre") || ""; } catch {}
+try { $("#form").nombre.value = localStorage.getItem("brun-nombre") || ""; $("#form").telefono.value = localStorage.getItem("brun-tel") || ""; } catch {}
 
 $("#form").addEventListener("submit", (e) => {
   e.preventDefault();
   const f = new FormData(e.target);
-  try { localStorage.setItem("brun-nombre", f.get("nombre")); } catch {}
+  try { localStorage.setItem("brun-nombre", f.get("nombre")); localStorage.setItem("brun-tel", f.get("telefono")); } catch {}
   const [y, m, d] = f.get("fecha").split("-");
   const dia = new Date(+y, m - 1, +d).toLocaleDateString("es-AR", { weekday: "long" });
   const msg = [
@@ -284,6 +284,7 @@ $("#form").addEventListener("submit", (e) => {
     "",
     `*Total: ${pesos(total())}*`,
     "",
+    `📱 ${f.get("telefono")}`,
     `📅 ${dia} ${d}/${m} · ${f.get("hora")}`,
     f.get("entrega") === "Envío" ? `🚗 Envío a: ${f.get("direccion")}` : "🏠 Lo retiro",
     `💳 ${f.get("pago")}`,
