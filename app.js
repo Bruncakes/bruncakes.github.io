@@ -310,7 +310,7 @@ $("#form").addEventListener("submit", (e) => {
     `💳 ${f.get("pago")}`,
     f.get("notas") ? `📝 ${f.get("notas")}` : null,
   ].filter((x) => x !== null).join("\n");
-  const url = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+  const url = `https://api.whatsapp.com/send?phone=${CONFIG.whatsapp}&text=${encodeURIComponent(msg)}`;
   window.open(url, "_blank");
   cerrarHoja(true);
   $("#gracias-reabrir").href = url;
